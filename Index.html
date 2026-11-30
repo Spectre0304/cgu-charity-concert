@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-moz-text-size-adjust:100%}
+
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;background:linear-gradient(180deg,#f8fafc 0%,#eef2ff 100%);color:#0f172a}
+    .container{max-width:980px;margin:auto;padding:28px 18px}
+    .hero{background:linear-gradient(135deg,#1e40af,#1e3a8a);color:#fff;padding:34px;border-radius:26px;margin-bottom:22px;box-shadow:0 20px 45px rgba(30,64,175,.24);text-align:center}
+    .hero h1{margin:0 0 10px;font-size:39px;letter-spacing:1px}
+    .hero p{margin:0;opacity:.92;line-height:1.7}
+    .info,.notice{background:#eff6ff;border-left:6px solid #2563eb;border-radius:18px;padding:18px 20px;margin-bottom:22px;line-height:1.75;color:#1e293b;box-shadow:0 8px 20px rgba(15,23,42,.06)}
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:26px;margin-bottom:22px;box-shadow:0 12px 28px rgba(15,23,42,.08)}
+    .consent{background:#fff7ed;border:1px solid #fed7aa}
+    h2{margin:0 0 18px;color:#1e40af;font-size:27px}
+    h3{color:#334155;margin:24px 0 10px}
+    .section-title{font-weight:900;color:#1e40af;margin-bottom:10px}
+    label{display:block;margin-top:14px;margin-bottom:6px;font-weight:700;font-size:19px}
+    .required{color:#dc2626;margin-left:3px}
+    .help,.help-text{font-size:18px;color:#64748b;line-height:1.6;margin:4px 0 8px;font-weight:400}
+    .note{font-size:18px;color:#2563eb;line-height:1.6;margin-top:8px}
+    input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:12px;font-size:20px;background:#fff}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.14)}
+    input:disabled{background:#f1f5f9;color:#94a3b8;cursor:not-allowed}
+    .grid{display:grid;grid-template-columns:1fr;gap:18px}
+    .grid2,.radio-group{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px}
+    .radio-card,.radio-option{border:1px solid #dbe4f0;background:#f8fafc;border-radius:16px;padding:14px;margin:10px 0;display:flex;gap:10px;align-items:flex-start;overflow:hidden}.radio-card input[type=radio],.radio-option input[type=radio]{flex-shrink:0}.radio-card>div,.radio-option>div{min-width:0}
+    .radio-option label{display:flex;gap:10px;align-items:flex-start;margin:0;cursor:pointer;width:100%}
+    .radio-card input[type=radio],.radio-option input[type=radio]{width:auto;margin-top:3px}
+    .radio-title{font-weight:800;color:#111827}
+    .radio-desc{font-size:18px;color:#475569;line-height:1.55;margin-top:4px}
+    .check-row{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:700}
+    .check-row input{width:auto}
+    .conditional,.payment-fields{display:none;margin-top:16px;padding:16px;border-radius:16px;background:#f9fafb;border:1px solid #d1d5db}
+    .seatmap,.seat-map-card{margin-top:10px;text-align:center}
+    .seatmap img,.seat-map-card img{max-width:100%;border-radius:18px;border:1px solid #e2e8f0;box-shadow:0 8px 20px rgba(15,23,42,.08)}
+    .purchase-note{background:#f8fafc;border:1px solid #dbe4f0;border-radius:18px;padding:18px 20px;margin:18px 0;line-height:1.75;color:#1e293b}
+    .accessibility-box{margin-top:22px;padding:18px;border:1px solid #dbe4f0;border-radius:18px;background:#f8fafc}
+    .purchase-note h3{font-size:21px;margin:16px 0 6px;color:#1e40af}
+    .ticket-section{margin-top:20px}
+    .ticket-section h3{display:inline-block;background:#dbeafe;color:#1e3a8a;padding:8px 14px;border-radius:999px;font-size:20px}
+    .ticket-row{display:grid;grid-template-columns:1fr 150px;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid #e2e8f0}
+    .ticket-title{font-weight:800;color:#111827}
+    .soldout{color:#94a3b8}
+    .total-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:18px;text-align:center;padding:20px;margin-bottom:18px}
+    .total-box .label,.total-label{font-size:20px;color:#475569;font-weight:700}
+    .total-box .price,.total-price{font-size:41px;font-weight:900;color:#dc2626;margin-top:6px}
+    .donate-input-wrap{margin-bottom:18px;padding:16px;border:1px solid #e2e8f0;border-radius:18px;background:#f8fafc}
+    .error-box{display:none;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:16px;padding:16px;margin-bottom:18px;line-height:1.7}
+    .success-box{display:none;background:#f0fdf4;border:1px solid #86efac;border-radius:22px;padding:28px;margin-top:22px;line-height:1.8}
+    .success-title{text-align:center;font-size:33px;color:#15803d;font-weight:900}
+    .success-card,.success-payment{background:#fff;border:1px solid #dcfce7;border-radius:18px;padding:18px;margin-top:18px}
+    .pay-guide{background:#eff6ff;border:1px solid #bfdbfe;border-radius:18px;padding:18px;margin-top:18px}
+    button{width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(135deg,#2563eb,#1e40af);color:white;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 12px 22px rgba(37,99,235,.22)}
+    button:hover{transform:translateY(-1px)}
+    a{color:#1d4ed8;font-weight:700}
+    @media(max-width:850px){.grid,.grid2,.plans,.ticket-row{grid-template-columns:1fr}.hero h1{font-size:33px}.card{padding:20px}.container{padding:16px}
+      body{font-size:22px}
+      .hero p{font-size:22px}
+      .info,.notice{font-size:21px}
+      h2{font-size:29px}
+      h3{font-size:22px}
+      label{font-size:21px}
+      .help,.help-text,.note{font-size:20px}
+      input,select,textarea{font-size:22px;padding:14px 14px}
+      .radio-title{font-size:22px}
+      .radio-desc{font-size:20px}
+      .ticket-title{font-size:22px}
+      .total-box .label,.total-label{font-size:21px}
+      .total-box .price,.total-price{font-size:43px}
+      .purchase-note{font-size:21px}
+      button{font-size:23px;padding:18px}
+    }
+
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <div style="text-align:center;margin-bottom:22px">
+    <img src="https://drive.google.com/thumbnail?id=1YzLyjFO-uOHyp4XWYYffdkiJYpNja-l5&sz=w2000" alt="長庚募愛・助學無礙 公益募款音樂會主視覺" style="max-width:100%;border-radius:18px;box-shadow:0 12px 28px rgba(15,23,42,.12)">
+  </div>
+
+  <div class="info">
+    <b>捐款說明與聯絡資訊</b><br>
+    本捐款單為長庚大學高教深耕計畫經濟文化不利學生獎助學金應用專帳。<br>
+    若有任何問題, 請聯絡長庚大學秘書室-校友服務，將由專人為您服務。<br><br>
+    ◎捐款帳務問題：<br>
+    秘書室吳小姐、羅小姐<br>
+    電話：(03)211-8800 轉 5426／3988<br>
+    E-mail：alumni@mail.cgu.edu.tw、chiaulin@cgu.edu.tw<br><br>
+    ◎票務相關：<br>
+    永續發展辦公室吳小姐<br>
+    電話：(03)211-8800 轉 5551<br>
+    E-mail：rheawu@cgu.edu.tw
+  </div>
+
+  <div class="card consent">
+    <h2>一、個人資料提供同意</h2>
+    <div class="help-text">
+      請閱讀以下同意書內容，以授權您的個人資料於長庚大學執行捐款統計、報部、刊登捐款紀錄及校友聯誼相關事宜使用。<span class="required">*</span>
+    </div>
+    <a href="https://www.cgu.edu.tw/secretariat/ServerFile/GetByKindEditor/bd512936-7d95-41e3-98ae-aa08e9207862?subjectId=71049" target="_blank">
+      個人資料提供同意書
+    </a>
+    <div class="check-row"><input type="checkbox" id="privacyAgree"><span>我已閱讀並接受上述同意書內容</span></div>
+  </div>
+
+  <div class="card">
+    <h2>二、基本資料</h2>
+
+    <label>捐款單位／捐款者 <span class="required">*</span></label>
+    <input id="name" placeholder="請輸入姓名或單位">
+
+    <label>校內捐款者所屬單位</label>
+    <input id="internalUnit" placeholder="非必填，長庚校內教職員可填寫所屬單位">
+
+    <label>手機號碼或其他聯絡市話 <span class="required">*</span></label>
+    <div class="help-text">市話請填寫：區碼+電話號碼</div>
+    <input id="phone" placeholder="例如：0912345678 或 03-2118800轉5426">
+
+    <label>電子郵件 <span class="required">*</span></label>
+    <input id="email" placeholder="example@mail.com">
+
+    <label>捐款者身分 <span class="required">*</span></label>
+    <select id="identity">
+      <option value="">請選擇</option>
+      <option>校友</option>
+      <option>教職員</option>
+      <option>學生</option>
+      <option>學生家長</option>
+      <option>企業／機構</option>
+      <option>社會人士</option>
+      <option>其他</option>
+    </select>
+
+    <label>推薦人姓名／系所</label>
+    <div class="help-text">如您是透過本校人員分享募款資訊而進行捐款，請填寫推薦人姓名／系所。</div>
+    <input id="referrer" placeholder="請填寫推薦人姓名／系所">
+
+    <label>收據抬頭名稱 <span class="required">*</span></label>
+    <div class="help-text">
+      捐贈可列舉為個人綜所稅20%、企業營利所得稅總額10%<br>
+      （建議本校教職員，與家屬分享助人善心，收據抬頭得開立家屬姓名，報稅家戶內成員不影響抵稅，可享有教育部1:1同額補助，將您的愛心加倍放大。）
+    </div>
+    <div class="radio-option"><input type="radio" name="receiptTitleType" value="same" onchange="updateReceiptTitle()"><div><div class="radio-title">同捐款單位／捐款者</div></div></div>
+    <div class="radio-option"><input type="radio" name="receiptTitleType" value="other" onchange="updateReceiptTitle()"><div style="width:100%;min-width:0"><div class="radio-title">其他：</div><input id="receiptTitle" placeholder="請輸入收據抬頭名稱" disabled style="width:100%;min-width:0;box-sizing:border-box"></div></div>
+
+    <label>是否同意公開姓名及捐款金額於本校網頁上？<span class="required">*</span></label>
+    <div class="radio-option"><input type="radio" name="publicCredit" value="同意"><div class="radio-title">同意</div></div>
+    <div class="radio-option"><input type="radio" name="publicCredit" value="以長庚人名義"><div class="radio-title">以長庚人名義</div></div>
+  </div>
+
+  <div class="card">
+    <h2>三、收據資訊</h2>
+    <label>收據寄送方式 <span class="required">*</span></label>
+
+    <div class="radio-group" id="receiptMethodGroup">
+      <div class="radio-option">
+        <label><input type="radio" name="receiptMethod" value="不寄紙本收據" onchange="updateReceiptFields()"><span>不寄紙本收據<br><span class="help-text">（仍保有捐款紀錄，日後如需紙本收據，可來電03-2118800-5426/3988申請補發）</span></span></label>
+      </div>
+      <div class="radio-option">
+        <label><input type="radio" name="receiptMethod" value="寄送紙本收據" onchange="updateReceiptFields()"><span>寄送紙本收據<br><span class="help-text">（請填下方寄送地址）</span></span></label>
+      </div>
+      <div class="radio-option">
+        <label><input type="radio" name="receiptMethod" value="內部信封寄送" onchange="updateReceiptFields()"><span>內部信封寄送<br><span class="help-text">（僅限長庚體系教職員生，請於下方寄送地址填上單位名）</span></span></label>
+      </div>
+      <div class="radio-option">
+        <label><input type="radio" name="receiptMethod" value="上傳國稅局不寄收據（公司企業／團體不適用）" onchange="updateReceiptFields()"><span>上傳國稅局不寄收據（公司企業／團體不適用）<br><span class="help-text">（必填以下身份證字號）</span></span></label>
+      </div>
+    </div>
+
+    <div id="receiptAddressBox" class="conditional">
+      <label>收據寄送地址 <span class="required">*</span></label>
+      <input id="receiptAddress">
+    </div>
+
+    <div id="idNumberBox" class="conditional">
+      <label>身份證字號 <span class="required">*</span></label>
+      <input id="idNumber">
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>四、票券選擇</h2>
+
+    <div class="seat-map-card">
+      <img src="https://drive.google.com/thumbnail?id=1scghdqIYkZEC6XUuXX1ILjdrRc9Yr6bW&sz=w2000" alt="音樂會分區座位圖">
+    </div>
+
+    <div class="purchase-note">
+      <b>購票與入座說明</b><br>
+      <h3>劃位與入座須知</h3>
+      1. 本活動採分區劃位制，購票時僅能選擇座位區域，實際座位將由系統依購票人數及匯款順序自動安排。<br>
+      2. 取票後，票券上將載明專屬座位號碼，演出當日請務必依票面標示之座位入座。<br>
+      3. 選擇匯款方式者，請於登記後三日內完成匯款，逾期未付款者，系統將自動釋出座位。
+
+      <h3>取票方式</h3>
+      1. 提前取票：購票完成後，請於週一至週五 09:00–17:00，至「長庚大學永續發展辦公室」領取票券。<br>
+      2. 現場取票：於音樂會當日至現場「服務台」辦理領票。開演前 30 分鐘開放進場，建議您提早抵達。請憑「購票證明／身分證件」進行核對與領票。
+
+      <h3>入場與票券保管</h3>
+      1. 演出當日採「認券入場」，不另核對持票人身分。<br>
+      2. 票券為唯一入場憑證，如有遺失、毀損或無法辨識之情形，恕不補發，敬請妥善保管。
+
+      <h3>退換票規則</h3>
+      票券售出後，恕不接受退票、換票或退款；請於購票前確認場次及購票資訊，感謝您的支持與理解。
+    </div>
+
+    <div id="ticketContainer">載入票券中...</div>
+
+    <div class="accessibility-box">
+      <label>是否有無障礙座位需求 <span class="required">*</span></label>
+      <div class="radio-group">
+        <div class="radio-option">
+          <label>
+            <input type="radio" name="accessibilityNeed" value="是" onchange="updateAccessibilityFields()">
+            <span>是，需要無障礙座位</span>
+          </label>
+        </div>
+        <div id="accessibilityCountBox" class="conditional">
+          <label>需要幾個無障礙座位 <span class="required">*</span></label>
+          <input id="accessibilityCount" type="number" min="1" inputmode="numeric" placeholder="請填寫數字" oninput="this.value=this.value.replace(/\D/g,'')">
+        </div>
+        <div class="radio-option">
+          <label>
+            <input type="radio" name="accessibilityNeed" value="否" onchange="updateAccessibilityFields()">
+            <span>否</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="accessibility-box">
+      <label>是否有免票兒童同行 <span class="required">*</span></label>
+      <div class="help-text">免票兒童須未滿 6 歲且身高未滿 110 公分，不占座位，需由持票家長抱持。每張票券限攜帶 1 名。</div>
+      <div class="radio-group">
+        <div class="radio-option">
+          <label>
+            <input type="radio" name="freeChild" value="無" onchange="updateFreeChildFields()">
+            <span>無</span>
+          </label>
+        </div>
+        <div class="radio-option">
+          <label>
+            <input type="radio" name="freeChild" value="有" onchange="updateFreeChildFields()">
+            <span>有，將有免票兒童同行</span>
+          </label>
+        </div>
+        <div id="freeChildCountBox" class="conditional">
+          <label>免票兒童人數 <span class="required">*</span></label>
+          <input id="freeChildCount" type="number" min="1" inputmode="numeric" placeholder="請填寫數字" oninput="this.value=this.value.replace(/\D/g,'')">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>五、付款資訊</h2>
+
+    <div class="total-box">
+      <div class="total-label">票券總價</div>
+      <div class="total-price">NT$ <span id="total">0</span></div>
+    </div>
+
+    <label>實際付款金額 <span class="required">*</span></label>
+    <input id="paymentAmount" inputmode="numeric" placeholder="請先選擇票券" oninput="this.value=this.value.replace(/\D/g,'')">
+    <div class="help-text">可輸入高於票券總價的金額，作為額外捐款。</div>
+
+    <label>付款方式 <span class="required">*</span></label>
+    <div class="radio-group">
+      <div class="radio-option">
+        <label><input type="radio" name="paymentMethod" value="信用卡" onchange="updatePaymentFields()"><span>信用卡</span></label>
+      </div>
+      <div class="radio-option">
+        <label><input type="radio" name="paymentMethod" value="匯款/轉帳" onchange="updatePaymentFields()"><span>匯款／轉帳</span></label>
+      </div>
+    </div>
+
+    <div id="cardField" class="payment-fields">
+      <label>信用卡末4碼 <span class="required">*</span></label>
+      <input id="cardLast4" maxlength="4" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)">
+    </div>
+
+    <div id="transferField" class="payment-fields">
+      <label>匯款帳號末5碼 <span class="required">*</span></label>
+      <input id="transferLast5" maxlength="5" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'').slice(0,5)">
+    </div>
+
+    <button onclick="submitOrder()">確認送出</button>
+  </div>
+
+  <div id="successBox" class="success-box"></div>
+
+</div>
+
+<script>
+const PRICE = { A: 1000, B: 600, C: 400 };
+let inventory = [];
+let selectedTickets = {};
+
+function getValue(id) {
+  return document.getElementById(id).value.trim();
+}
+
+function getCheckedValue(name) {
+  const item = document.querySelector('input[name="' + name + '"]:checked');
+  return item ? item.value : "";
+}
+
+function money(n) {
+  return Number(n || 0).toLocaleString("zh-TW");
+}
+
+function updateReceiptTitle() {
+  const type = getCheckedValue("receiptTitleType");
+  const input = document.getElementById("receiptTitle");
+  if (type === "same") {
+    input.value = getValue("name");
+    input.disabled = true;
+  } else if (type === "other") {
+    input.disabled = false;
+    if (input.value === getValue("name")) input.value = "";
+  }
+}
+document.getElementById("name").addEventListener("input", () => {
+  if (getCheckedValue("receiptTitleType") === "same") {
+    document.getElementById("receiptTitle").value = getValue("name");
+  }
+});
+
+google.script.run
+  .withFailureHandler(error => {
+    const container = document.getElementById("ticketContainer");
+    container.innerHTML = `<div class="error-box" style="display:block;">票券載入失敗：${error && error.message ? error.message : error}<br>請確認 Code.gs 已一起貼上，且 getInventory() 函式存在。</div>`;
+  })
+  .withSuccessHandler(data => {
+    inventory = Array.isArray(data) ? data : [];
+    renderTickets();
+  })
+  .getInventory();
+
+function renderTickets() {
+  const container = document.getElementById("ticketContainer");
+  container.innerHTML = "";
+
+  const groups = { A: [], B: [], C: [] };
+  inventory.forEach(item => {
+    const area = item.zone.substring(0,1);
+    if (groups[area]) groups[area].push(item);
+  });
+
+  Object.keys(groups).forEach(area => {
+    if (groups[area].length === 0) return;
+
+    const section = document.createElement("div");
+    section.className = "ticket-section";
+    section.innerHTML = "<h3>" + area + "區（" + PRICE[area] + "元／張）</h3>";
+
+    groups[area].forEach(item => {
+      const row = document.createElement("div");
+      row.className = "ticket-row";
+
+      let options = "";
+      if (item.stock <= 0) {
+        options = "<option>已額滿</option>";
+      } else {
+        options += "<option value='0'>0張</option>";
+        for (let i = 1; i <= Math.min(item.stock, 10); i++) {
+          options += "<option value='" + i + "'>" + i + "張</option>";
+        }
+      }
+
+      row.innerHTML = `
+        <div class="${item.stock <= 0 ? "soldout" : ""}">
+          <div class="ticket-title">${item.zone}區</div>
+          ${item.stock <= 0 ? "已額滿" : "剩 " + item.stock + " 席"}
+        </div>
+        <select onchange="updateTicket('${item.zone}', this.value)" ${item.stock <= 0 ? "disabled" : ""}>${options}</select>
+      `;
+
+      section.appendChild(row);
+    });
+
+    container.appendChild(section);
+  });
+}
+
+function updateTicket(zone, count) {
+  selectedTickets[zone] = Number(count);
+  updateTotal();
+}
+
+function updateTotal() {
+  let total = 0;
+  inventory.forEach(item => {
+    const count = Number(selectedTickets[item.zone] || 0);
+    if (count > 0) {
+      total += item.price * count;
+    }
+  });
+  document.getElementById("total").innerText = total;
+
+  const paymentInput = document.getElementById("paymentAmount");
+  if (total > 0) {
+    paymentInput.placeholder = "請輸入 ≥ NT$" + total.toLocaleString("zh-TW");
+    if (!paymentInput.value || Number(paymentInput.value) < total) {
+      paymentInput.value = total;
+    }
+  } else {
+    paymentInput.placeholder = "請先選擇票券";
+    paymentInput.value = "";
+  }
+}
+
+function updateReceiptFields() {
+  const method = getCheckedValue("receiptMethod");
+  const addressBox = document.getElementById("receiptAddressBox");
+  const idBox = document.getElementById("idNumberBox");
+
+  addressBox.style.display = "none";
+  idBox.style.display = "none";
+
+  if (method === "寄送紙本收據" || method === "內部信封寄送") {
+    addressBox.style.display = "block";
+  }
+
+  if (method === "上傳國稅局不寄收據（公司企業／團體不適用）") {
+    idBox.style.display = "block";
+  }
+}
+
+function updateAccessibilityFields() {
+  const need = getCheckedValue("accessibilityNeed");
+  const countBox = document.getElementById("accessibilityCountBox");
+  const countInput = document.getElementById("accessibilityCount");
+  countBox.style.display = need === "是" ? "block" : "none";
+  if (need !== "是") countInput.value = "";
+}
+
+function updateFreeChildFields() {
+  const need = getCheckedValue("freeChild");
+  const countBox = document.getElementById("freeChildCountBox");
+  const countInput = document.getElementById("freeChildCount");
+  countBox.style.display = need === "有" ? "block" : "none";
+  if (need !== "有") countInput.value = "";
+}
+
+function updatePaymentFields() {
+  const method = getCheckedValue("paymentMethod");
+  document.getElementById("cardField").style.display = method === "信用卡" ? "block" : "none";
+  document.getElementById("transferField").style.display = method === "匯款/轉帳" ? "block" : "none";
+
+  if (method === "信用卡") {
+    document.getElementById("transferLast5").value = "";
+  } else if (method === "匯款/轉帳") {
+    document.getElementById("cardLast4").value = "";
+  }
+}
+
+function validateForm() {
+  const errors = [];
+  const email = getValue("email");
+  const phone = getValue("phone");
+  const receiptMethod = getCheckedValue("receiptMethod");
+  const paymentMethod = getCheckedValue("paymentMethod");
+  const total = Number(document.getElementById("total").innerText);
+
+  if (!document.getElementById("privacyAgree").checked) errors.push("請勾選個人資料提供同意書。");
+  if (!getValue("name")) errors.push("請填寫捐款單位／捐款者。");
+  if (!phone) errors.push("請填寫手機號碼或其他聯絡市話。");
+  const phonePattern = /^(09\d{8}|0\d{1,2}-?\d{6,8}((#|轉)\d{1,6})?)$/;
+  if (phone && !phonePattern.test(phone)) {
+    errors.push("請輸入正確的聯絡電話格式。\n手機：0912345678\n市話：區碼+電話號碼（例如：03-2118800）");
+  }
+  if (!email) errors.push("請填寫電子郵件。");
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push("請輸入正確的電子郵件格式。");
+  if (!getValue("identity")) errors.push("請選擇捐款者身分。");
+  const receiptTitleType = getCheckedValue("receiptTitleType");
+  if (!receiptTitleType) errors.push("請選擇收據抬頭名稱。");
+  if (receiptTitleType === "other" && !getValue("receiptTitle")) errors.push("請填寫收據抬頭名稱。");
+  if (!getCheckedValue("publicCredit")) errors.push("請選擇公開徵信。");
+  if (!receiptMethod) errors.push("請選擇收據寄送方式。");
+
+  if ((receiptMethod === "寄送紙本收據" || receiptMethod === "內部信封寄送") && !getValue("receiptAddress")) {
+    errors.push("請填寫收據寄送地址。");
+  }
+
+  if (receiptMethod === "上傳國稅局不寄收據（公司企業／團體不適用）" && !getValue("idNumber")) {
+    errors.push("請填寫身份證字號。");
+  }
+
+  let hasTicket = false;
+  for (const zone in selectedTickets) {
+    if (Number(selectedTickets[zone]) > 0) hasTicket = true;
+  }
+  if (!hasTicket) errors.push("請至少選擇一張票券。");
+
+  const accessibilityNeed = getCheckedValue("accessibilityNeed");
+  if (!accessibilityNeed) errors.push("請選擇是否有無障礙座位需求。");
+  if (accessibilityNeed === "是" && (!/^\d+$/.test(getValue("accessibilityCount")) || Number(getValue("accessibilityCount")) < 1)) {
+    errors.push("請填寫需要的無障礙座位數量。");
+  }
+
+  const freeChild = getCheckedValue("freeChild");
+  if (!freeChild) errors.push("請選擇是否有免票兒童同行。");
+  if (freeChild === "有" && (!/^\d+$/.test(getValue("freeChildCount")) || Number(getValue("freeChildCount")) < 1)) {
+    errors.push("請填寫免票兒童人數。");
+  }
+
+  const paymentAmount = Number(getValue("paymentAmount"));
+  if (!paymentAmount) {
+    errors.push("請填寫實際付款金額。");
+  } else if (paymentAmount < total) {
+    errors.push("實際付款金額不得低於票券總價 NT$" + total + "。");
+  }
+
+  if (!paymentMethod) errors.push("請選擇付款方式。");
+  if (paymentMethod === "信用卡" && !/^\d{4}$/.test(getValue("cardLast4"))) {
+    errors.push("請輸入正確的信用卡末4碼（4位數字）。");
+  }
+  if (paymentMethod === "匯款/轉帳" && !/^\d{5}$/.test(getValue("transferLast5"))) {
+    errors.push("請輸入正確的匯款帳號末5碼（5位數字）。");
+  }
+
+  if (errors.length > 0) {
+    alert("請確認以下欄位：\n\n• " + errors.join("\n• "));
+    return false;
+  }
+
+  return true;
+}
+
+function buildTicketText() {
+  const list = [];
+  inventory.forEach(item => {
+    const count = Number(selectedTickets[item.zone] || 0);
+    if (count > 0) {
+      list.push(item.zone + "×" + count + "張");
+    }
+  });
+  return list.join("、");
+}
+
+function submitOrder() {
+  if (!validateForm()) return;
+
+  const paymentMethod = getCheckedValue("paymentMethod");
+  const receiptMethod = getCheckedValue("receiptMethod");
+  const accessibilityNeed = getCheckedValue("accessibilityNeed");
+  const accessibilityNeedText = accessibilityNeed === "是"
+    ? "是，需要" + getValue("accessibilityCount") + "個無障礙座位"
+    : "否";
+  const freeChild = getCheckedValue("freeChild");
+  const freeChildText = freeChild === "有"
+    ? "有，" + getValue("freeChildCount") + "名免票兒童同行"
+    : "無";
+  const total = Number(document.getElementById("total").innerText);
+  const paymentAmount = Number(getValue("paymentAmount"));
+
+  const payCode = paymentMethod === "信用卡" ? getValue("cardLast4") : getValue("transferLast5");
+  const confirmText =
+    "請確認以下資訊：\n\n" +
+    "票券資訊：" + (buildTicketText() || "未選擇") + "\n" +
+    "總金額：NT$ " + total + "\n" +
+    "無障礙座位需求：" + accessibilityNeedText + "\n" +
+    "免票兒童同行：" + freeChildText + "\n" +
+    "付款方式：" + paymentMethod + "\n" +
+    (paymentMethod === "信用卡" ? "信用卡末4碼：" : "匯款帳號末5碼：") + payCode + "\n\n" +
+    "是否確認送出？";
+
+  if (!confirm(confirmText)) return;
+
+  const data = {
+    name: getValue("name"),
+    internalUnit: getValue("internalUnit"),
+    phone: getValue("phone"),
+    email: getValue("email"),
+    identity: getValue("identity"),
+    referrer: getValue("referrer"),
+    receiptTitle: getValue("receiptTitle"),
+    publicCredit: getCheckedValue("publicCredit"),
+    receiptMethod: receiptMethod,
+    receiptAddress: getValue("receiptAddress"),
+    idNumber: getValue("idNumber"),
+    accessibilityNeed: accessibilityNeedText,
+    freeChild: freeChildText,
+    tickets: selectedTickets,
+    paymentMethod: paymentMethod,
+    paymentAmount: paymentAmount,
+    cardLast4: getValue("cardLast4"),
+    transferLast5: getValue("transferLast5")
+  };
+
+  google.script.run
+  .withFailureHandler(error => {
+    alert(error && error.message ? error.message : error);
+  })
+  .withSuccessHandler(showSuccess)
+  .submitOrder(data);
+}
+
+function showSuccess(result) {
+  const box = document.getElementById("successBox");
+  const paymentMethod = result.paymentMethod || getCheckedValue("paymentMethod");
+  const ticketText = result.tickets || result.ticketText || buildTicketText();
+  const ticketTotal = result.ticketTotal || Number(document.getElementById("total").innerText || 0);
+  const paymentAmount = result.paymentAmount || Number(getValue("paymentAmount") || ticketTotal);
+  const accessibilityNeed = result.accessibilityNeed || "否";
+  const freeChild = result.freeChild || "無";
+
+  const payGuide = paymentMethod === "信用卡"
+    ? `<div class="pay-guide"><b>信用卡付款示意</b><br><br>請依照學校提供之信用卡付款頁面完成付款。<br><a href="https://ctbc.tw/RuzbiB" target="_blank">https://ctbc.tw/RuzbiB</a></div>`
+    : `<div class="pay-guide"><b>請轉帳至以下帳號：</b><br><br>匯款銀行：元大銀行 長庚分行<br>戶名：長庚大學<br>代碼：806<br>帳號：00108100045611</div>`;
+
+  box.innerHTML = `<div class="success-title"> 資料送出成功</div>
+    <p style="text-align:center">感謝您的支持。</p>
+    <div class="success-card">
+      <b>購買票券：</b><br>${ticketText}<br><br>
+      <b>票券總價：</b><br>NT$${money(ticketTotal)}<br><br>
+      <b>實際付款金額：</b><br>NT$${money(paymentAmount)}<br><br>
+      <b>無障礙座位需求：</b><br>${accessibilityNeed}<br><br>
+      <b>免票兒童同行：</b><br>${freeChild}<br><br>
+      <b>付款方式：</b><br>${paymentMethod}<br><br>
+      <b>付款狀態：</b><br>${result.paymentStatus || "待確認"}
+    </div>${payGuide}`;
+  box.style.display = "block";
+  box.scrollIntoView({behavior:"smooth", block:"start"});
+}
+</script>
+</body>
+</html>
